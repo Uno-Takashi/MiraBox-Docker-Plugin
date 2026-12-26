@@ -85,6 +85,16 @@ def test_a_lost_engine_is_asked_its_version_again(fake, engine):
     assert fake.requests[-1][1].startswith("/v1.44/")
 
 
+def test_a_broken_connection_asks_the_version_again(fake, engine):
+    engine.containers()
+    connect, engine._connect = engine._connect, lambda _: Ended(b"")
+    with pytest.raises(EngineError, match="connection failed"):
+        engine.containers()
+    engine._connect, fake.version = connect, "1.44"
+    engine.containers()
+    assert fake.requests[-1][1].startswith("/v1.44/")
+
+
 def test_a_refused_request_tells_only_its_status(fake, engine):
     fake.answers["/stop"] = (500, {"message": "cannot stop container secret-name"})
     with pytest.raises(EngineError) as e:

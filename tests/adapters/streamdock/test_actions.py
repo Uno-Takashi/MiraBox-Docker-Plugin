@@ -405,6 +405,56 @@ def test_a_hold_does_only_what_the_picture_offered(key):
     assert key.engine.writes == [] and len(key.events("showAlert")) == 1
 
 
+@pytest.mark.parametrize(("before", "after"), [("exited", "running"), ("running", "exited")])
+def test_a_change_of_state_behind_the_hint_is_shown_and_must_be_seen_first(before, after):
+    """ "HOLD TO RESTART" looks the same for every state, so the picture must first show the new one."""
+    old, new = (replace(WEB, state=s, exit_code=0 if s == "exited" else None) for s in (before, after))
+    key = Dock(old)
+    key.appear("control", "Keypad", container="web", operation="restart")
+    key.event("keyDown", "c", "control")
+    key.event("keyUp", "c", "control")
+    key.timers.clear()
+    assert key.drawn[-1]["state"] == "holding"
+    key.engine.found = (new,)
+    with key.monitor._lock:  # the new reading is there, the redraw that follows it is not
+        key.monitor._snapshot = replace(key.monitor._snapshot, containers=(new,))
+    hold(key)
+    key.finish()
+    assert key.engine.writes == [] and len(key.events("showAlert")) == 1
+    assert key.drawn[-1]["caption"] == {"running": "RUNNING", "exited": "STOPPED"}[after]
+    hold(key)  # now the picture shows it
+    key.finish()
+    assert key.engine.writes == [("restart", WEB.id)]
+
+
+def test_a_new_state_ends_the_hint(key):
+    key.event("keyDown", "c", "control")
+    key.event("keyUp", "c", "control")
+    key.engine.found = (replace(WEB, state="exited", exit_code=0),)
+    key.monitor.run_once()
+    assert key.drawn[-1]["caption"] == "STOPPED"
+
+
+def test_a_press_just_as_the_hint_ends_counts(key):
+    key.event("keyDown", "c", "control")
+    key.event("keyUp", "c", "control")
+    key.timers.clear()
+    key.plugin.actions["c"]._progress = None  # the hint is over, the redraw that follows is not done yet
+    hold(key)
+    key.finish()
+    assert key.engine.writes == [("stop", WEB.id)] and key.events("showAlert") == []
+
+
+def test_new_settings_whose_picture_fails_offer_nothing(key):
+    def broken(model):
+        raise ValueError("no picture")
+
+    key.services.picture = broken
+    key.event("didReceiveSettings", "c", "control", settings={"container": "db"})
+    key.services.picture = key.draw
+    assert key.plugin.actions["c"]._offered().write is None
+
+
 def test_a_refused_change_alerts(key):
     key.engine.write_error = EngineError("HTTP 500")
     hold(key)

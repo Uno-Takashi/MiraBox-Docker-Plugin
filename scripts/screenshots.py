@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import sys
 import tempfile
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,30 @@ def sheet(images: list[Image.Image], columns: int) -> Image.Image:
     return out
 
 
+def later() -> list[Image.Image]:
+    """The pictures that were not on the design sheets the user chose from (design.md, Later additions)."""
+    states = ("created", "paused", "restarting", "removing", "dead", "strange")
+    changed = [Snapshot("ok", tuple(replace(c, state=s, health=None) for c in WELL.containers)) for s in states]
+    return [
+        *(container("Knob", "web", "status", s) for s in changed),
+        overview("Knob", changed[2], "status"),
+        container("Knob", "web", "status", FAILED),
+        draw(presenter.overview("Knob", Settings(theme="status"), None)),
+    ]
+
+
+def later_keys() -> list[Image.Image]:
+    settings = Settings("web", "toggle", "status")
+    paused, restarting = (
+        Snapshot("ok", tuple(replace(c, state=s, health=None) for c in WELL.containers))
+        for s in ("paused", "restarting")
+    )
+    return [
+        control("removed-one", theme="status"),
+        *(draw(presenter.control("Keypad", settings, s, None, None)) for s in (paused, restarting, FAILED)),
+    ]
+
+
 def render() -> dict[str, Image.Image]:
     found = {}
     for kind, controller in (("knob", "Knob"), ("key", "Keypad")):
@@ -81,6 +106,8 @@ def render() -> dict[str, Image.Image]:
         views = [container(controller, name) for name in CONTAINERS[3:]]
         found[f"{kind}-states.png"] = sheet([*views, *(overview(controller, s) for s in (EMPTY, OFF, FAILED))], 3)
     found["key-control.png"] = sheet([picture for theme in ("mono", "green") for picture in controls(theme)], 6)
+    found["knob-more-states.png"] = sheet(later(), 3)
+    found["key-more-states.png"] = sheet(later_keys(), 4)
     return found
 
 

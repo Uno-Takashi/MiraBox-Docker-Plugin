@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ...application import presenter
 from ...application.commands import Commands
@@ -114,11 +114,15 @@ class DockerAction(Action):
         with self._draw_lock:
             if not self._visible:
                 return
-            model = self.view(self.services.monitor.snapshot)
-            if model == self._model:
-                return
-            self.set_image(self.services.picture(model))
-            self._model = model  # only once drawn: a picture that failed is tried again
+            snapshot = self.services.monitor.snapshot
+            model = self.view(snapshot)
+            if model != self._model:
+                self.set_image(self.services.picture(model))
+                self._model = model  # only once drawn: a picture that failed is tried again
+            self.on_drawn(model, snapshot)
+
+    def on_drawn(self, model: dict, snapshot: Snapshot | None) -> None:
+        """The control now shows this."""
 
 
 class OverviewAction(DockerAction):
@@ -157,6 +161,10 @@ class _Hold:
     begun: int = 0  # changes of the container begun before the press
 
 
+def _same(a: Container, b: Container) -> bool:
+    return (a.id, a.name, a.state) == (b.id, b.name, b.state)
+
+
 class ControlAction(DockerAction):
     """A held press starts, stops or restarts the one container set for the key. A short press changes nothing."""
 
@@ -164,6 +172,7 @@ class ControlAction(DockerAction):
         super().__init__(action, context, settings, plugin, services)
         self._hold_lock = threading.Lock()
         self._hold: _Hold | None = None  # set while the key is down and the change was not sent yet
+        self._seen = _Hold()  # what the last picture that showed the state offered; the hint hides the state
         self._press = 0  # counts the presses: a timer of an earlier press does nothing
         self._progress: int | None = None  # percent of the hold; None when no hint is shown
 
@@ -171,7 +180,26 @@ class ControlAction(DockerAction):
         settings = self.checked
         shown = controls.choose(snapshot.containers, settings.container) if snapshot and settings.container else None
         busy = self.services.commands.busy(shown.id) if shown else None
+        with self._hold_lock:
+            seen = self._seen.shown
+            if self._hold is None and not (shown and seen and _same(shown, seen)):
+                self._progress = None  # another state than before the hint: show it
         return presenter.control(self.controller, settings, snapshot, busy, self._progress)
+
+    def on_drawn(self, model: dict, snapshot: Snapshot | None) -> None:
+        if model["state"] != "holding":
+            self._seen = self._offer(snapshot)
+
+    def _offer(self, snapshot: Snapshot | None) -> _Hold:
+        """What holding the key would do according to this reading."""
+        settings = self.checked
+        if not settings.container or snapshot is None or snapshot.status != "ok":
+            return _Hold()
+        shown = controls.choose(snapshot.containers, settings.container)
+        write = write_for(settings.operation, shown) if shown else None
+        if write is None or self.services.commands.busy(write.container_id):
+            return _Hold()
+        return _Hold(write, shown)
 
     # --- the hold ---
     def on_key_down(self, payload: dict) -> None:
@@ -186,17 +214,12 @@ class ControlAction(DockerAction):
 
     def _offered(self) -> _Hold:
         """What the picture on the key offers; nothing when the last reading is already another than the one drawn."""
-        settings, snapshot = self.checked, self.services.monitor.snapshot
-        if not settings.container or snapshot is None or snapshot.status != "ok":
-            return _Hold()
-        shown = controls.choose(snapshot.containers, settings.container)
-        if shown is None:
-            return _Hold()
-        begun = self.services.commands.begun(shown.id)  # before the look at `ready`, which is false while busy
-        now = self.view(snapshot)
-        if now != self._model or not now["ready"]:
-            return _Hold()
-        return _Hold(write_for(settings.operation, shown), shown, begun)
+        seen = self._seen
+        if seen.shown is None:
+            return seen
+        begun = self.services.commands.begun(seen.shown.id)  # first: a change begun from here on is noticed by `run`
+        now = self._offer(self.services.monitor.snapshot)
+        return replace(now, begun=begun) if now.shown and _same(now.shown, seen.shown) else _Hold()
 
     def _step(self, press: int, step: int) -> None:
         with self._hold_lock:
@@ -244,6 +267,7 @@ class ControlAction(DockerAction):
             self._press += 1
             self._hold = None
             self._progress = None
+            self._seen = _Hold()  # until a picture with the new settings is there
 
     def on_will_disappear(self) -> None:
         self._cancel()

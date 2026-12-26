@@ -49,9 +49,11 @@ went back (a restart).
 
 ## The hold
 
-`keyDown` takes the write and the container from the current reading, if that is a good one and the one the picture shows, and if
+`keyDown` takes the write and the container from the current reading, if that is a good one, if the last
+picture that showed a state showed this one (the hint hides it), and if
 no change of the container is under way; otherwise the hold ends in an alert. It shows the hint with an empty bar. Five steps of
-0.2 s fill the bar; at the fifth the write is handed to the commands. `keyUp` before that cancels it, and the hint stays 1.5 s. A
+0.2 s fill the bar; at the fifth the write is handed to the commands. `keyUp` before that cancels it, and the hint stays 1.5 s, or until the container's
+state changes. A
 control that disappears or gets new settings cancels it. The command reads the list again and sends the write only if the id
 still has the same name and state. While it runs, the container is busy: no other write for it starts, from any key, nor from a
 hold during which a change was begun. It ends

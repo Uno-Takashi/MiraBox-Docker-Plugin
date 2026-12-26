@@ -15,12 +15,14 @@ let controller = null;
 let controlContext = null; // the key or knob this page belongs to
 let settings = {};
 let containers = null; // null until the plugin answered
+let retry = null; // the timer that asks again
 
 function send(message) {
   if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
 }
 
 function listContainers() {
+  clearTimeout(retry);
   send({ event: "sendToPlugin", action: actionUUID, context: inspectorUUID, payload: { request: "listContainers" } });
 }
 
@@ -96,12 +98,14 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
         settings = payload.settings; // the knob was turned while this page is open
         fill();
       } else if (Array.isArray(payload.containers)) {
+        clearTimeout(retry);
         containers = payload.containers;
         status.textContent = containers.length ? "" : "There are no containers.";
         fill();
       } else if (payload.error) {
         status.textContent = "Cannot list the containers: " + payload.error;
-        setTimeout(listContainers, 5000); // Docker may be starting
+        clearTimeout(retry);
+        retry = setTimeout(listContainers, 5000); // Docker may be starting
       }
     }
   };
