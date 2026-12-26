@@ -112,7 +112,9 @@ To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.m
 
 - **Reading on Windows 11** with Docker Desktop 4.95.0 (engine 29.8.2, API 1.56), 26 containers: the list, states, and one
   container's use (2026-12-27, [research.md](specs/001-docker-containers/research.md)).
-- **Not yet tried**: the plugin in Stream Dock on a real device; so far only with a fake Stream Dock.
+- **On the device**: Stream Dock on Windows 11 with an N4 Pro: the overview and one container on knobs against `docker ps -a` and
+  `docker stats`, the settings page, and a control key without a container, where a short press does nothing and a held one alerts
+  (2026-12-27).
 - **With fakes only**: starting, stopping and restarting; health checks (no container on the test machine had one); an engine that
   is off or does not answer.
 - **macOS**: built and smoke-tested by CI on simulated containers, not run on a Mac. Steps to try it:

@@ -61,6 +61,10 @@ its side of the connection before the body was read, which a pipe object must su
 ## Verified and unverified
 
 - Verified on the real engine: the reads above.
+- Verified on the device with the user, 2026-12-27 (quickstart scenario 5, steps 1 to 4): the user reported no problem with the
+  overview, one container and the settings page, nor with the pictures of the later additions in `design.md`; on a control key
+  without a container a short press did nothing and a hold flashed the alert, so Stream Dock reports the key going down and up
+  separately.
 - Not verified: the cost inside Docker's virtual machine; a live life-cycle event; health (no container on the machine had a
   health check); an engine that is stopped, starting or paused by Resource Saver, and whether polling keeps it from
   pausing (the documentation does not say); every write; macOS.

@@ -61,9 +61,8 @@ memory without one.
 
 ## Later additions
 
-Drawn in the approved style, but not on the sheets the user approved. SC-005 stays open until the user has seen them (T030):
-`docs/images/knob-more-states.png` and `key-more-states.png` show
-most of them, the tests draw all.
+Drawn in the approved style, but not on the sheets the user approved. The user saw most of them and agreed on
+2026-12-27: `docs/images/knob-more-states.png` and `key-more-states.png`. The tests draw all.
 
 - Overview: `1 RESTARTING` in amber: a container that is being restarted, for example one that keeps crashing, is not "all ok".
 - One container: `CREATED`, `REMOVING`, `DEAD`, `UNKNOWN` (a state word the plugin does not know), `READ ERR`, `NO CONTAINERS`.
