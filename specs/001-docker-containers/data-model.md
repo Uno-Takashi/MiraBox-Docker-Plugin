@@ -1,12 +1,12 @@
 # Data model: Docker containers on Stream Dock
 
-Names here are the names in the code, the property inspector and `design/states-*.json`.
+Names here are the names in the code, the property inspector and, for the states drawn there, in `design/states-*.json`.
 
 ## Settings
 
 | Key | Type | Allowed | Default | Used by |
 |---|---|---|---|---|
-| container | string | a Docker container name (`[a-zA-Z0-9][a-zA-Z0-9_.-]*`, at most 255) or empty | empty: the first running container (One container), not set up (control) | container, control |
+| container | string | a Docker container name (`[a-zA-Z0-9][a-zA-Z0-9_.-]*`, at most 255) or empty | empty: the first running container, or the first one when none runs (One container), not set up (control) | container, control |
 | operation | string | `toggle` / `restart` | `toggle` | control |
 | theme | string | `mono` / `status` / `green` | `mono` | all |
 
@@ -18,13 +18,13 @@ Invalid values fall back to the default. Unknown keys are kept when a turn saves
 |---|---|---|
 | id | string | 64 hexadecimal digits; writes need the full id |
 | name | string | Docker's name, without the leading slash; the id's first 12 digits when there is none |
-| label | string | the name to show: a dev container with an invented name (`word_word`) shows the last part of its project folder, if that is ASCII |
+| label | string | the name to show: a dev container with an invented name (`word_word`) shows the last part of its project folder, if that is ASCII and no other container is shown by that name |
 | state | string | Docker's word: created, running, paused, restarting, removing, exited, dead |
 | health | starting / healthy / unhealthy / None | None without a health check |
 | exit_code | int / None | from the status text |
 
-Order: up (running, paused, restarting) first, then by label. Counts: running = up; stopped = the rest; unhealthy = running
-with that health.
+Order: up (running, paused, restarting) first, then by label. Counts: running = up; stopped = the rest; unhealthy = state
+`running` with that health.
 
 ## Sample and Usage
 
@@ -49,10 +49,12 @@ went back (a restart).
 
 ## The hold
 
-`keyDown` fixes the write and the container from the last good reading, and shows the hint with an empty bar. Five steps of
+`keyDown` takes the write and the container from the current reading, if that is a good one and the one the picture shows, and if
+no change of the container is under way; otherwise the hold ends in an alert. It shows the hint with an empty bar. Five steps of
 0.2 s fill the bar; at the fifth the write is handed to the commands. `keyUp` before that cancels it, and the hint stays 1.5 s. A
 control that disappears or gets new settings cancels it. The command reads the list again and sends the write only if the id
-still has the same name and state. While it runs, the container is busy: no other write for it starts, from any key. It ends
+still has the same name and state. While it runs, the container is busy: no other write for it starts, from any key, nor from a
+hold during which a change was begun. It ends
 with a reading taken after the write.
 
 ## View models

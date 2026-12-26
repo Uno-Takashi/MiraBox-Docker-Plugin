@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 DEV_FOLDER = "devcontainer.local_folder"
 _RANDOM_NAME = re.compile(r"[a-z]+_[a-z]+[0-9]?")  # the names Docker invents, such as "quiet_heron"
@@ -48,8 +49,11 @@ def is_up(container: Container) -> bool:
 
 
 def ordered(containers: Iterable[Container]) -> tuple[Container, ...]:
-    """Running ones first, then by the name shown."""
-    return tuple(sorted(containers, key=lambda c: (not is_up(c), c.label.lower(), c.name)))
+    """Running ones first, then by the name shown. A label that several share gives way to their own names."""
+    containers = tuple(containers)
+    used = Counter(c.label for c in containers)
+    apart = (replace(c, label=c.name) if used[c.label] > 1 else c for c in containers)
+    return tuple(sorted(apart, key=lambda c: (not is_up(c), c.label.lower(), c.name)))
 
 
 def counts(containers: Sequence[Container]) -> Counts:

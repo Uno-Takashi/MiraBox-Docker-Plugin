@@ -5,9 +5,8 @@ directions), e-mail addresses other than no-reply ones and Bluetooth addresses; 
 text are reported for a check by hand. Lists of installed software are not recognised: look at new files before a push.
 
 `--commits origin/main..HEAD` also checks what the commits about to be pushed would publish: their authors and
-committers, their messages and every line they add. The owner of this repository chose to publish commits under the
-address in their git settings: `--allow-git-identity` accepts that one address (`git config user.email`) as author and
-committer; it stays a finding everywhere else.
+committers, their messages and every line they add. `--allow-git-identity` accepts the address
+in `git config user.email` as author and committer only; this repository uses a no-reply address and does not need it.
 
 Extra words to look for (a name, a private address) can be given without committing them: `--words-file <file>`
 (one word per line) or the environment variable SCAN_PUBLIC_WORDS (comma-separated). Exit code 0 when nothing is

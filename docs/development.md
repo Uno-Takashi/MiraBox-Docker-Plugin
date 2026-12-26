@@ -28,7 +28,7 @@ Windows and macOS).
 ## Commands
 
 ```bash
-uv run --frozen python scripts/screenshots.py            # write docs/images (the README's pictures)
+uv run --frozen python scripts/screenshots.py            # write docs/images
 uv run --frozen python scripts/screenshots.py --check    # exit 1 when docs/images is not what the code draws now
 uv run --frozen python scripts/exe_smoke.py              # the built binary in dist/ against a fake Stream Dock
 uv run --frozen python scripts/exe_smoke.py -- python main.py   # the same smoke test on the source
@@ -69,7 +69,7 @@ src/docker_plugin/                         the plugin, in the layers below
 com.unotakashi.docker.sdPlugin/            manifest, property inspector, images (what Stream Dock loads)
 .specify/, specs/                          GitHub Spec Kit: constitution; the feature's spec, research, design, plan
 design/                                    icon and mockup sources; design/final holds the plugin's icons
-docs/                                      this file, testing-macos.md, images/ (the README's pictures)
+docs/                                      this file, testing-macos.md, images/ (pictures for the README and for review)
 scripts/                                   screenshots, smoke test, licence texts, packaging, public scan
 packaging/licenses/                        licence texts the build environment does not ship
 tests/                                     by layer, end to end and repository-wide checks
@@ -140,7 +140,7 @@ More runnable scenarios: [specs/001-docker-containers/quickstart.md](../specs/00
 
 ## A real engine
 
-Tests, CI and development runs never reach a real engine. A run from the source on Windows or macOS without
+Tests and CI never reach a real engine. A run from the source on Windows or macOS without
 `DOCKER_PLUGIN_SIMULATOR` talks to the local one: reading is harmless, but **a held control key changes a real container**. On
 Linux, WSL included, the plugin never looks for an engine. A live test of a change needs its owner's consent and a throwaway
 container made for it (constitution, principle I). A new request goes into the client and

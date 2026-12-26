@@ -57,10 +57,10 @@
 - [x] T027 [P] `scripts/screenshots.py`, `README.md`, `docs/development.md`, `docs/testing-macos.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`
 - [x] T028 [P] `.claude/skills/maintenance/SKILL.md` and `.claude/skills/release/SKILL.md`
 - [ ] T029 `speckit-analyze` and `speckit-converge`; bring the documents in line with the code
-- [ ] T030 Build on Windows, install into Stream Dock, check quickstart scenario 5, steps 1 to 4, with the user (SC-002, SC-003, SC-005); record the results in `research.md`
+- [ ] T030 Build on Windows, install into Stream Dock, check quickstart scenario 5, steps 1 to 4, with the user (SC-001, SC-003, SC-005); record the results in `research.md`
 - [ ] T031 Review recursively until no problem remains, scan, create the public GitHub repository, push, pull request, CI green, merge
 - [ ] T032 Final report to the user
-- [ ] T033 With the user, when it suits: quickstart scenario 5, steps 5 and 6 (writes on a throwaway container; Docker off), and an hour with controls visible (SC-004)
+- [ ] T033 With the user, when it suits: quickstart scenario 5, steps 5 and 6 (writes on a throwaway container; Docker off), and an hour with controls visible (SC-002, SC-004)
 
 ## Dependencies
 
@@ -79,8 +79,9 @@
 | FR-008 | T019 |
 | FR-009 | T002, T007 to T014 |
 | FR-010 | T027 |
-| SC-001, SC-006 | T025 |
-| SC-002 | T025, T030, T033 |
+| SC-001 | T025, T030 |
+| SC-002 | T025, T033 |
+| SC-006 | T025 |
 | SC-003 | T030 |
 | SC-004 | T033 |
 | SC-005 | the user's picks in `design.md`; T030 |

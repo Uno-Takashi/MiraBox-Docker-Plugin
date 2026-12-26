@@ -60,3 +60,12 @@ def test_counts():
 )
 def test_the_shown_state(container, state, up):
     assert shown_state(container) == state and is_up(container) is up
+
+
+def test_a_label_that_two_share_gives_way_to_their_names():
+    found = ordered([box("web"), box("quiet_heron", label="web"), box("calm_otter", label="shop")])
+    assert [(c.name, c.label) for c in found] == [
+        ("quiet_heron", "quiet_heron"),
+        ("calm_otter", "shop"),
+        ("web", "web"),
+    ]

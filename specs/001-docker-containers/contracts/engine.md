@@ -1,7 +1,7 @@
 # Contract: plugin -> Docker Engine API
 
-Every request the plugin can send, and every field it reads. `tests/test_requests.py` compares the first two tables with the
-client. Sources and measurements: [../research.md](../research.md).
+Every request the plugin can send, and every field it reads. `tests/test_requests.py` compares the tables under Reads and
+Writes with the client. Sources and measurements: [../research.md](../research.md).
 
 ## Connection
 
@@ -14,11 +14,12 @@ environment variable such as `DOCKER_HOST`, never TCP or SSH.
 | macOS (unverified) | the socket `~/.docker/run/docker.sock`, then `/var/run/docker.sock` |
 | others | none: the plugin does not look for an engine |
 
-`<version>` is the engine's own API version from `/_ping`, at most 1.56 (the newest tried).
+`<version>` is the engine's own API version from `/_ping`, at most 1.56 (the newest tried). It is asked again after a lost
+connection or a status 400.
 
 ## Reads
 
-| Request | Used for | Time limit |
+| Request | Used for | Time limit (per connect, send or receive) |
 |---|---|---|
 | `GET /_ping` | the header `Api-Version` | 5 s |
 | `GET /v<version>/containers/json?all=1` | the list | 5 s |
@@ -28,7 +29,7 @@ environment variable such as `DOCKER_HOST`, never TCP or SSH.
 
 Built only as `domain/gate.py` `Write`, for a full 64-digit container id, after a held press.
 
-| Request | Answers taken as success | Time limit |
+| Request | Answers taken as success | Time limit (as above) |
 |---|---|---|
 | `POST /v<version>/containers/<id>/start` | 204, 304 (already so) | 120 s |
 | `POST /v<version>/containers/<id>/stop` | 204, 304 | 120 s |
@@ -47,10 +48,10 @@ Built only as `domain/gate.py` `Write`, for a full 64-digit container id, after 
 
 | Condition | What the plugin does |
 |---|---|
-| the pipe or socket does not exist, or refuses | the engine is off: every control says so; tried again every 2 s while a control is visible |
+| the pipe does not exist; the socket does not exist or refuses | the engine is off: every control says so; tried again every 2 s while a control is visible |
 | no answer in time, a closed connection, another status, an unexpected answer | the read failed: last values dimmed, `READ ERR`; tried again |
 | the use of one container cannot be read | that container's use is `--` |
-| a write fails | the key alerts, then shows the state the engine reports |
+| a write fails | the key alerts, then shows the state the engine reports. After a time-out the engine may still carry the write out, and the container can be acted on again |
 
 Only the kind of an error or the status code is logged, never the engine's message: it can hold names.
 

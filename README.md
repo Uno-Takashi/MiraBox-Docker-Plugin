@@ -12,7 +12,7 @@ The containers in these pictures are invented (`scripts/screenshots.py` draws th
 
 ### Containers overview (knob or key)
 
-How many containers run, out of how many. Paused and restarting ones count as running.
+How many containers run, and how many there are (knob) or are stopped (key). Paused and restarting ones count as running.
 
 | Shows | Means |
 |---|---|
@@ -31,12 +31,13 @@ Its name, state, CPU and memory. Turn the knob to step through the containers, r
 counted as `docker stats` counts it: 100 % is one processor core, and the bar is full there. The memory bar is the share of the
 container's limit, or of all of Docker's memory when it has none. A stopped container shows STOPPED, or its exit code (EXIT 137)
 when that is not 0. NOT FOUND: the chosen container no longer exists; when one with its name is created again, the control follows
-it. Dev containers with an invented name show the name of their project folder.
+it. Dev containers with an invented name show the name of their project folder, unless another
+container is shown by that name.
 
 ![Exited, stopped, not found, no containers, Docker off and read error](docs/images/knob-states.png)
 
-A press on either action reads again at once. The plugin asks every 2 seconds while a control is visible, and not at all
-otherwise.
+A press on either action reads again at once. The plugin asks every 2 seconds while a control is visible, and stops
+asking when none is.
 
 ### Start, stop or restart (key only)
 
@@ -53,14 +54,14 @@ sent and the key flashes an alert. A paused container is left alone.
 
 | Setting | Values | Default |
 |---|---|---|
-| Container (not on the overview) | one of the containers | the first running one; the control key does nothing until you choose |
+| Container (not on the overview) | one of the containers | the first running one, or the first one when none runs; the control key does nothing until you choose |
 | Hold to (control key) | Start or stop, whichever applies; Restart | Start or stop |
 | Look | White, Colour for problems only (amber, red), Green (green, then amber and red) | White |
 
 ## Requirements
 
-- MiraBox Stream Dock 3.10.206 or later on Windows 11, or on macOS 11 or later with Apple silicon (the macOS build is not
-  tested on a Mac: see [What was tested](#what-was-tested)).
+- MiraBox Stream Dock 3.10.206 or later on Windows 11 (Windows 10 is not tested), or on macOS 11 or later with Apple silicon (the
+  macOS build is not tested on a Mac: see [What was tested](#what-was-tested)).
 - A Stream Dock device; the control bar needs a device with knobs, such as the N4 Pro.
 - Docker Desktop with Linux containers. No setting of Docker needs to change. An engine that runs only inside WSL, without
   Docker Desktop, and remote engines (`DOCKER_HOST`, contexts, TCP, SSH) are not reached.
@@ -102,7 +103,7 @@ The log is `logs/plugin.log` next to the executable, in the plugin folder.
 | The actions do not appear | Check that `com.unotakashi.docker.sdPlugin` is a folder directly in the plugins folder, then quit Stream Dock completely and start it again: it reads new plugins only at start-up. |
 | OFF although Docker runs | Check that `docker ps` works in PowerShell (Windows) or a terminal (macOS), not only inside WSL. |
 | READ ERR | Docker Desktop may still be starting. If it stays, look at the end of the log. |
-| The held key flashes an alert | Nothing was changed, or Docker refused: no container is chosen, it is gone or paused, its state had just changed, or another start or stop of it is still under way. |
+| The held key flashes an alert | Usually nothing was changed: no container is chosen, it is gone or paused, its state had just changed, Docker is off or could not be read, or another start or stop of it was under way during the hold. If Docker refused or did not answer in time, look at the state the key shows next. |
 | macOS: the plugin does not start | Clear the quarantine flag (Install, step 3). |
 
 To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -111,6 +112,7 @@ To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.m
 
 - **Reading on Windows 11** with Docker Desktop 4.95.0 (engine 29.8.2, API 1.56), 26 containers: the list, states, and one
   container's use (2026-12-27, [research.md](specs/001-docker-containers/research.md)).
+- **Not yet tried**: the plugin in Stream Dock on a real device; so far only with a fake Stream Dock.
 - **With fakes only**: starting, stopping and restarting; health checks (no container on the test machine had one); an engine that
   is off or does not answer.
 - **macOS**: built and smoke-tested by CI on simulated containers, not run on a Mac. Steps to try it:

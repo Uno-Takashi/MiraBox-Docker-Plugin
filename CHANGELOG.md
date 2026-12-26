@@ -8,7 +8,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- Containers overview, on knobs (the control bar) and keys: running, stopped and unhealthy containers, with pictures for Docker
+- Containers overview, on knobs (the control bar) and keys: running containers, all (knob) or stopped ones (key), and unhealthy
+  ones, with pictures for Docker
   off, no containers and read error.
 - One container, on knobs and keys: state, health, exit code, processor and memory use; a turn chooses the container.
 - A key that starts, stops or restarts one container when held for a second. A short press changes nothing.

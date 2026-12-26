@@ -77,10 +77,14 @@ domain  <-  application  <-  adapters  <-  composition root (src/docker_plugin/m
 ## Gotchas
 
 - The engine answers with `Connection: close`, and `http.client` then closes its side before the body was read: `PipeSocket`
-  stays open while a file made from it is, as a socket does. Fakes must send that header too.
-- Unfiltered `/events` carry the command and labels of every `exec`, health checks included: another reason not to use them.
+  stays open while a file made from it is, as a socket does. A fake pipe server must send that header too.
+- Unfiltered `/events` carry the command and labels of every `exec`: another reason not to use them.
 - The list answers with all labels and mounts (164 kB for 26 containers): keep only the contract's fields.
 - One stats answer has no processor use: it takes two samples, so the monitor reads a new container again after 0.5 s.
 - On Linux, WSL included, the plugin has no engine on purpose: a development run must not find the user's Docker.
+- A hold sends only what the drawn picture offered (`ControlAction._offered`), and nothing if any change of the container began
+  since the press (`Commands.begun`). Keep both: checking `busy` at the end of the hold alone let a second write through.
+- On some Windows machines a loopback TCP connection loses the end of an answer when the sender closes first: fake servers in
+  tests wait for the client to close (`fake_engine.py`).
 - Quit Stream Dock before replacing the executable; it reads the manifest only at start-up.
 - The packaged plugin has no console on Windows: `logs/plugin.log` next to the executable.

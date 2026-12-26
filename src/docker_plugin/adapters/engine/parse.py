@@ -58,7 +58,7 @@ def sample(answer: object) -> Sample:
     if used is None or system is None:  # a container that just stopped answers without them
         raise EngineError("no counters")
     in_use, cache = _whole(memory.get("usage")), _section(memory, "stats")
-    if in_use is not None:  # as `docker stats`: without the inactive file cache (cgroup v2, then v1)
-        inactive = _whole(cache.get("inactive_file")) or _whole(cache.get("total_inactive_file")) or 0
+    if in_use is not None:  # as `docker stats`: without the inactive file cache (cgroup v1, then v2)
+        inactive = _whole(cache.get("total_inactive_file")) or _whole(cache.get("inactive_file")) or 0
         in_use = in_use - inactive if inactive < in_use else in_use
     return Sample(used, system, _whole(cpu.get("online_cpus")) or 1, in_use, _whole(memory.get("limit")) or None)

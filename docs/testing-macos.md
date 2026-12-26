@@ -36,15 +36,15 @@ docker run -d --name plugin-test alpine sleep 100000
 |---|---|---|
 | 1 | Open Stream Dock's action list | a **Docker (unofficial)** category with three actions and their icons; no Terminal window opened when Stream Dock started |
 | 2 | Drag Containers overview onto a knob | within 2 seconds the running and total numbers of `docker ps -a` |
-| 3 | Drag Containers overview onto a key | the same numbers |
+| 3 | Drag Containers overview onto a key | the running number, and the number of stopped ones |
 | 4 | Drag One container onto a knob and turn it | one container after the other, running ones first, stopping at both ends |
 | 5 | Turn to `plugin-test` | RUNNING, CPU near 0 %, memory as in `docker stats plugin-test --no-stream` |
 | 6 | Open its settings, set Look to "Green" | Container lists all containers; RUNNING and the bars turn green |
 | 7 | Drag Start, stop or restart onto a key, choose `plugin-test` in its settings | the name, a stop sign, RUNNING |
-| 8 | Press the key briefly | HOLD TO STOP for a moment; the container keeps running (`docker ps`) |
+| 8 | Press the key briefly (the first time with `plugin-test`, never with a container in use) | HOLD TO STOP for a moment; the container keeps running (`docker ps`) |
 | 9 | Hold the key until the bar is full | STOPPING... (Docker waits 10 seconds for this container), then EXIT 137 and a start sign |
 | 10 | Hold it again | STARTING..., then RUNNING |
-| 11 | Set Hold to "Restart" and hold the key | RESTARTING..., then RUNNING; `docker ps` shows a fresh "Up" time |
+| 11 | Set "Hold to" to "Restart" and hold the key | RESTARTING..., then RUNNING; `docker ps` shows a fresh "Up" time |
 | 12 | Quit Docker Desktop, if nothing else needs it | the controls say OFF within a few seconds |
 | 13 | Start Docker Desktop | the numbers come back without a press |
 | 14 | Quit Stream Dock completely and start it again | the controls come back with the same containers and settings |

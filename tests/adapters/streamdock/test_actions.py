@@ -10,6 +10,7 @@ from docker_plugin.adapters.streamdock.actions import HINT, HOLD_STEP, HOLD_STEP
 from docker_plugin.adapters.streamdock.runtime import Plugin
 from docker_plugin.application.commands import Commands
 from docker_plugin.application.monitor import Monitor
+from docker_plugin.application.ports import EngineError
 from tests.application.fakes import FakeEngine, FakeLog
 from tests.data_containers import box
 
@@ -362,9 +363,49 @@ def test_a_second_hold_while_busy_sends_nothing(key):
     assert key.engine.writes == [("stop", WEB.id)]
 
 
-def test_a_refused_change_alerts(key):
-    from docker_plugin.application.ports import EngineError
+@pytest.mark.parametrize("second", ["c", "other"])
+@pytest.mark.parametrize("refused", [False, True])
+def test_a_hold_begun_while_a_change_is_under_way_sends_nothing(key, second, refused):
+    """Also when that change ends before the hold does, and the container looks as before."""
+    key.engine.write_error = EngineError("HTTP 500") if refused else None
+    key.appear("control", "Keypad", "other", container="web", operation="restart")
+    hold(key, "other")
+    key.event("keyUp", "other", "control")
+    key.timers.clear()
+    key.event("keyDown", second, "control")
+    key.tick()
+    key.finish()
+    sent = len(key.events("showAlert"))
+    for _ in range(HOLD_STEPS - 1):
+        key.tick()
+    key.finish()
+    assert key.engine.writes == [("restart", WEB.id)] and len(key.events("showAlert")) == sent + 1
 
+
+def test_a_change_from_another_key_during_the_hold_stops_it(key):
+    key.appear("control", "Keypad", "other", container="web", operation="restart")
+    key.event("keyDown", "c", "control")
+    first = key.timers.pop()
+    hold(key, "other")
+    key.finish()  # the restart is over before the first key's second is
+    key.timers.append(first)
+    for _ in range(HOLD_STEPS):
+        key.tick()
+    key.finish()
+    assert key.engine.writes == [("restart", WEB.id)] and len(key.events("showAlert")) == 1
+
+
+def test_a_hold_does_only_what_the_picture_offered(key):
+    """The container ended after the picture was drawn: the press meant "stop", so it must not start it."""
+    key.engine.found = (replace(WEB, state="exited", exit_code=0),)
+    with key.monitor._lock:  # as between the monitor's new snapshot and the redraw that follows it
+        key.monitor._snapshot = replace(key.monitor._snapshot, containers=key.engine.found)
+    hold(key)
+    key.finish()
+    assert key.engine.writes == [] and len(key.events("showAlert")) == 1
+
+
+def test_a_refused_change_alerts(key):
     key.engine.write_error = EngineError("HTTP 500")
     hold(key)
     key.finish()

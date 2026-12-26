@@ -65,7 +65,7 @@ def test_stats_without_counters_are_no_sample():
     ("memory", "used", "limit"),
     [
         ({"usage": 100, "limit": 200, "stats": {"inactive_file": 30}}, 70, 200),
-        ({"usage": 100, "limit": 200, "stats": {"total_inactive_file": 30}}, 70, 200),
+        ({"usage": 100, "limit": 200, "stats": {"total_inactive_file": 30, "inactive_file": 10}}, 70, 200),
         ({"usage": 100, "limit": 0, "stats": {"inactive_file": 100}}, 100, None),
         ({}, None, None),
         ({"usage": True, "limit": -1}, None, None),

@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
-Version change: template -> 1.0.0
-Added principles: I Containers are protected; II Nothing private leaves the engine; III Test-first against fakes;
+Version change: template -> 1.0.0 -> 1.0.1 (PATCH: principle IV names what application code may use)
+Added principles in 1.0.0: I Containers are protected; II Nothing private leaves the engine; III Test-first against fakes;
 IV Clean Architecture; V Verified facts, honest states
 Added sections: Product Constraints; Development Workflow
 Removed sections: none
@@ -45,7 +45,7 @@ Rationale: a container may hold someone's running work; a control on a desk must
 ### IV. Clean Architecture
 
 - `domain <- application <- adapters <- composition root`. The domain is pure Python (no I/O, threads or clocks);
-  application code reaches time and the engine only through ports. The renderer takes plain view models. A test fails
+  application code reaches the engine only through ports and imports no I/O library or clock; it may use threads. The renderer takes plain view models. A test fails
   when an inner layer imports an outer one.
 - Requests to the engine run off the WebSocket thread, and each has a time limit.
 
@@ -81,4 +81,4 @@ This constitution overrides other practices in this repository. Amendments go th
 version bump (MAJOR for removing or redefining a principle, MINOR for a new one, PATCH for wording) and a note in the
 pull request. Every plan re-checks these principles; reviews check the write gate and the public-repository scan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.0.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

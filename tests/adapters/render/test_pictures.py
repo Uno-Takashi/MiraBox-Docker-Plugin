@@ -119,9 +119,7 @@ def test_long_names_stay_inside_and_apart(label, caption):
     image = render(model("container", label=label, caption=caption))
     for box_ in ((0, 0, 13, 40), (163, 0, 176, 112), (0, 0, 176, 8)):
         assert ink(image, box_) == 0
-    end = max(x for x in range(176) if ink(render(model("container", label=label, caption="")), (x, 8, x + 1, 30)))
     start = min(x for x in range(176) if ink(render(model("container", label="", caption=caption)), (x, 8, x + 1, 30)))
-    assert end > start or start - end >= 0  # without a caption the name may take the whole line
     joined = render(model("container", label=label, caption=caption))
     assert ink(joined, (start - 5, 8, start - 1, 30)) == 0  # a gap before the caption
     for view in ("container", "control"):

@@ -1,5 +1,6 @@
 """The client against a fake engine."""
 
+import io
 import socket
 
 import pytest
@@ -65,13 +66,30 @@ def test_a_write_is_one_request(fake, engine, operation, status):
     assert fake.requests[1:] == [("POST", f"/v1.56/containers/{ID}/{operation}")]
 
 
-def test_a_refused_request_tells_only_its_status_and_asks_the_version_again(fake, engine):
+@pytest.mark.parametrize(("status", "pings"), [(400, 2), (404, 1), (500, 1)])
+def test_only_an_answer_about_the_version_asks_it_again(fake, engine, status, pings):
+    fake.answers["one-shot=true"] = (status, {})
+    with pytest.raises(EngineError, match=str(status)):
+        engine.sample(ID)
+    engine.containers()
+    assert [path for _, path in fake.requests].count("/_ping") == pings
+
+
+def test_a_lost_engine_is_asked_its_version_again(fake, engine):
+    engine.containers()
+    connect, engine._connect = engine._connect, lambda _: (_ for _ in ()).throw(EngineOff("no engine"))
+    with pytest.raises(EngineOff):
+        engine.containers()
+    engine._connect, fake.version = connect, "1.44"
+    engine.containers()
+    assert fake.requests[-1][1].startswith("/v1.44/")
+
+
+def test_a_refused_request_tells_only_its_status(fake, engine):
     fake.answers["/stop"] = (500, {"message": "cannot stop container secret-name"})
     with pytest.raises(EngineError) as e:
         engine.write(Write("stop", ID))
     assert str(e.value) == "HTTP 500" and e.value.__suppress_context__ is False and e.value.__cause__ is None
-    engine.containers()
-    assert [path for _, path in fake.requests].count("/_ping") == 2
 
 
 @pytest.mark.parametrize("body", ["not json", {"a": 1}, [1], [{"Id": 5}], [{"Id": ID}]])
@@ -87,32 +105,33 @@ def test_an_endless_answer_is_refused(fake, engine, monkeypatch):
         engine.containers()
 
 
-def silent(answer=b"", keep=None):
-    """A connection whose other side answers this, then closes (or stays silent when `keep` holds it)."""
+class Ended:
+    """A connection whose other side has sent this and closed, without a real socket."""
 
-    def connect(timeout):
-        ours, theirs = socket.socketpair()
-        ours.settimeout(0.05)
-        theirs.sendall(answer)
-        if keep is None:
-            theirs.shutdown(socket.SHUT_WR)
-        (keep if keep is not None else kept).append(theirs)
-        return ours
+    def __init__(self, answer: bytes):
+        self.answer = answer
 
-    kept: list = []
-    return connect
+    def sendall(self, data) -> None:
+        pass
+
+    def makefile(self, *_):
+        return io.BytesIO(self.answer)
+
+    def close(self) -> None:
+        pass
 
 
 def test_no_answer_in_time():
-    held: list = []
-    with pytest.raises(EngineError, match="no answer in time"):
-        DockerEngine(silent(keep=held)).containers()
+    ours, theirs = socket.socketpair()
+    ours.settimeout(0.05)
+    with theirs, pytest.raises(EngineError, match="no answer in time"):
+        DockerEngine(lambda _: ours).containers()
 
 
 @pytest.mark.parametrize("answer", [b"", b"nonsense\r\n\r\n", b"HTTP/1.1 200 OK\r\nContent-Length: 50\r\n\r\nx"])
 def test_a_connection_that_ends_early(answer):
     with pytest.raises(EngineError, match="connection failed|unexpected answer"):
-        DockerEngine(silent(answer)).containers()
+        DockerEngine(lambda _: Ended(answer)).containers()
 
 
 def test_no_engine_passes_through():

@@ -7,7 +7,7 @@ import json
 import re
 from collections.abc import Callable
 
-from ...application.ports import EngineError
+from ...application.ports import EngineError, EngineOff
 from ...domain.containers import Container
 from ...domain.gate import Write
 from ...domain.usage import Sample
@@ -53,13 +53,9 @@ class DockerEngine:
 
     # --- requests ---
     def _versioned[T](self, ask: Callable[[str], T]) -> T:
-        try:
-            version = self._version or self._negotiate()
-            self._version = version
-            return ask(version)
-        except EngineError:
-            self._version = None  # the engine may have been replaced by another version
-            raise
+        version = self._version or self._negotiate()
+        self._version = version
+        return ask(version)
 
     def _negotiate(self) -> str:
         _, headers = self._request("GET", "/_ping", READ_LIMIT, (200,))
@@ -87,7 +83,11 @@ class DockerEngine:
             status, headers = response.status, response.headers
         except TimeoutError:
             raise EngineError("no answer in time") from None
+        except EngineOff:
+            self._version = None  # another version may be started next
+            raise
         except (OSError, http.client.HTTPException) as e:
+            self._version = None
             raise EngineError(f"connection failed ({type(e).__name__})") from None
         finally:
             if response is not None:
@@ -96,5 +96,7 @@ class DockerEngine:
         if len(body) > MOST_BYTES:
             raise EngineError("answer too long")
         if status not in good:
+            if status == 400:  # what an engine answers that no longer speaks this version
+                self._version = None
             raise EngineError(f"HTTP {status}")  # the engine's message can hold names: never passed on
         return body, headers

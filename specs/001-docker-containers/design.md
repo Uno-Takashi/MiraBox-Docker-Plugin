@@ -20,7 +20,7 @@ Chosen: **filled** (row 1), in colour (the `flat` treatment, right half). The so
 
 ## Control bar
 
-Each sheet shows every state in the themes mono, status and green.
+Each sheet shows the main states in the themes mono, status and green.
 
 | Overview ([sheet](design/overview-compared.png)) | Description |
 |---|---|
@@ -40,7 +40,7 @@ Themes, all three offered: **mono** (default), **status** (colour only for probl
 
 ## Keys
 
-One face per action, every state and theme: [design/keys-compared.png](design/keys-compared.png).
+One face per action, the main states in every theme: [design/keys-compared.png](design/keys-compared.png).
 
 Approved as shown.
 
@@ -61,6 +61,11 @@ memory without one.
 
 ## Later additions
 
-- `restarting`: a container that is being restarted, for example one that keeps crashing, is not "all ok": the overview
-  says `1 RESTARTING` in amber. Drawn in the approved style, not on the sheets the user approved.
-- `other`: a state word the plugin does not know is shown as `UNKNOWN`. Same.
+Drawn in the approved style, but not on the sheets the user approved. SC-005 stays open until the user has seen them (T030):
+`docs/images` shows most, the tests draw all.
+
+- Overview: `1 RESTARTING` in amber: a container that is being restarted, for example one that keeps crashing, is not "all ok".
+- One container: `CREATED`, `REMOVING`, `DEAD`, `UNKNOWN` (a state word the plugin does not know), `READ ERR`, `NO CONTAINERS`.
+- Control key: `NOT FOUND`, `READ ERR` and the container states other than running and stopped.
+- All: a grey picture with `--` until the first reading.
+- The processor bar is full from 100 % on; a paused container's memory bar is dimmed.

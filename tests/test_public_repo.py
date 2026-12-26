@@ -1,4 +1,4 @@
-"""The public repository holds nothing personal (constitution II) and says it is unofficial (FR-009, FR-010)."""
+"""The public repository holds nothing personal (constitution II) and says it is unofficial (FR-010)."""
 
 from __future__ import annotations
 

@@ -32,11 +32,12 @@ Expected: registers, draws, saves a turn, exits when the connection closes, logs
 
 1. Quit Stream Dock (tray icon), copy the plugin folder with the binary into `%APPDATA%\HotSpot\StreamDock\plugins\`, start
    Stream Dock.
-2. Overview on a knob: the counts equal `docker ps -a` (SC-003).
+2. Overview on a knob: the counts appear within 2 s (SC-001) and equal `docker ps -a` (SC-003).
 3. One container on a knob: turn through the containers; state, CPU and memory agree with `docker stats` (SC-003).
-4. Control on a key, set to a container: a short press only shows the hint. Do not hold it on a container that is in use.
+4. Control on a key **without a container set**: a short press does nothing, a hold of a second flashes an alert. This shows, without
+   any risk, that Stream Dock reports the key going down and up separately. Do not set a container that is in use before this passed.
 5. Only with the user's consent, on a throwaway container made for it: hold to stop, hold to start, hold with Restart; each
-   shows within 5 s (SC-002).
+   shows within 5 s after Docker finished, which takes up to 10 s for a stop (SC-002).
 6. Whenever Docker Desktop is closed anyway: the controls say OFF, and come back by themselves afterwards.
 
 Record what was seen in `research.md`. macOS: `docs/testing-macos.md`.

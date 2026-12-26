@@ -24,7 +24,7 @@ class World:
         self.done = []
 
     def run(self, write=STOP, shown=WEB):
-        return self.commands.run(write, shown, self.done.append)
+        return self.commands.run(write, shown, self.commands.begun(shown.id), self.done.append)
 
 
 @pytest.fixture
@@ -77,7 +77,7 @@ def test_a_thread_that_does_not_start_leaves_nothing_busy(world):
 
     commands = Commands(world.engine, world.monitor, world.log, refuse)
     with pytest.raises(RuntimeError):
-        commands.run(STOP, WEB, world.done.append)
+        commands.run(STOP, WEB, 0, world.done.append)
     assert commands.busy(WEB.id) is None
 
 
@@ -86,5 +86,5 @@ def test_the_default_runs_in_a_thread(world):
 
     sent = threading.Event()
     world.engine.write = lambda write: sent.set()
-    Commands(world.engine, world.monitor, world.log).run(STOP, WEB, world.done.append)
+    Commands(world.engine, world.monitor, world.log).run(STOP, WEB, 0, world.done.append)
     assert sent.wait(2)

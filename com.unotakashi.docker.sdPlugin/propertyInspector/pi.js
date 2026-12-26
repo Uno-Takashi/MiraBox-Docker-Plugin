@@ -20,6 +20,10 @@ function send(message) {
   if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
 }
 
+function listContainers() {
+  send({ event: "sendToPlugin", action: actionUUID, context: inspectorUUID, payload: { request: "listContainers" } });
+}
+
 function addOption(select, value, text) {
   const option = document.createElement("option");
   option.value = value;
@@ -77,7 +81,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
   socket.onopen = () => {
     send({ event: registerEvent, uuid: uuid });
     send({ event: "getSettings", context: uuid });
-    send({ event: "sendToPlugin", action: actionUUID, context: uuid, payload: { request: "listContainers" } });
+    listContainers();
   };
   socket.onmessage = (message) => {
     const data = JSON.parse(message.data);
@@ -88,7 +92,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
     } else if (data.event === "sendToPropertyInspector") {
       const status = document.getElementById("message");
       if (payload.settings) {
-        if (controlContext && data.context && data.context !== controlContext) return; // another control's
+        if (controlContext && data.context && ![controlContext, inspectorUUID].includes(data.context)) return; // another control's
         settings = payload.settings; // the knob was turned while this page is open
         fill();
       } else if (Array.isArray(payload.containers)) {
@@ -97,6 +101,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
         fill();
       } else if (payload.error) {
         status.textContent = "Cannot list the containers: " + payload.error;
+        setTimeout(listContainers, 5000); // Docker may be starting
       }
     }
   };

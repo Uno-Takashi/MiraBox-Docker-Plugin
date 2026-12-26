@@ -152,8 +152,9 @@ class ContainerAction(DockerAction):
 class _Hold:
     """A press that is still down: what it will do, decided from the picture shown when it began."""
 
-    write: Write | None
-    shown: Container | None
+    write: Write | None = None
+    shown: Container | None = None
+    begun: int = 0  # changes of the container begun before the press
 
 
 class ControlAction(DockerAction):
@@ -174,18 +175,28 @@ class ControlAction(DockerAction):
 
     # --- the hold ---
     def on_key_down(self, payload: dict) -> None:
-        settings, snapshot = self.checked, self.services.monitor.snapshot
-        shown = None
-        if settings.container and snapshot is not None and snapshot.status == "ok":
-            shown = controls.choose(snapshot.containers, settings.container)
-        write = write_for(settings.operation, shown) if shown else None
+        hold = self._offered()
         with self._hold_lock:
             self._press += 1
             press = self._press
-            self._hold = _Hold(write, shown)
+            self._hold = hold
             self._progress = 0
         self.redraw()
         self.services.later(HOLD_STEP, lambda: self._step(press, 1))
+
+    def _offered(self) -> _Hold:
+        """What the picture on the key offers; nothing when the last reading is already another than the one drawn."""
+        settings, snapshot = self.checked, self.services.monitor.snapshot
+        if not settings.container or snapshot is None or snapshot.status != "ok":
+            return _Hold()
+        shown = controls.choose(snapshot.containers, settings.container)
+        if shown is None:
+            return _Hold()
+        begun = self.services.commands.begun(shown.id)  # before the look at `ready`, which is false while busy
+        now = self.view(snapshot)
+        if now != self._model or not now["ready"]:
+            return _Hold()
+        return _Hold(write_for(settings.operation, shown), shown, begun)
 
     def _step(self, press: int, step: int) -> None:
         with self._hold_lock:
@@ -207,8 +218,8 @@ class ControlAction(DockerAction):
     def _act(self, hold: _Hold) -> None:
         if hold.write is None or hold.shown is None or not self._visible:
             self.alert()
-        elif not self.services.commands.run(hold.write, hold.shown, self._pressed):
-            self.alert()  # another change of this container is still under way
+        elif not self.services.commands.run(hold.write, hold.shown, hold.begun, self._pressed):
+            self.alert()  # another change of this container is under way, or was during the hold
         self.redraw()
 
     def on_key_up(self, payload: dict) -> None:

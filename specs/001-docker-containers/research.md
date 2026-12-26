@@ -31,7 +31,7 @@
 | Question | Answer | Source | Checked |
 |---|---|---|---|
 | Elevation | not needed: the probe ran as a normal, non-administrator process | probe | 2026-12-27 |
-| Push or poll | both work; see the plan decisions | probe | 2026-12-27 |
+| Push or poll | polling works; the events request answers, but no life-cycle event was seen | probe | 2026-12-27 |
 | Health | in the list as `Health.Status` with API 1.56, absent with 1.40 | probe | 2026-12-27 |
 | Reach on macOS | a Unix socket | upstream | 2026-12-27 |
 | Exclusive access | none: many clients can use the pipe | probe (the desktop app ran too) | 2026-12-27 |
@@ -54,7 +54,7 @@ Windows Python 3.11 over the named pipe, `GET` requests only; only counts, sizes
 | processor time of `com.docker.backend`, share of one core, three alternating 6 s windows each | idle 2.9-3.7 %, events stream 1.0-3.7 %, list every 2 s 1.3-3.9 %: no difference beyond the noise |
 | opening a pipe that does not exist | `FileNotFoundError` at once |
 
-The plugin's own client, run the same way on 2026-12-27: list and use of one container in 141 to 150 ms per reading, 0.22 s of
+The plugin's own client (Python 3.12 on Windows, `GET` requests only, 2026-12-27): list and use of one container in 141 to 150 ms per reading, 0.22 s of
 processor time for 60 readings, no handle left open. The engine answers with `Connection: close`: `http.client` then closes
 its side of the connection before the body was read, which a pipe object must survive as a socket does.
 

@@ -75,7 +75,16 @@ def serving(fake: FakeDocker):
         def log_message(self, *args):
             pass
 
-    server = HTTPServer(("127.0.0.1", 0), Handler)
+    class Server(HTTPServer):
+        def shutdown_request(self, request):
+            """Closes after the client did: on Windows the end of an answer can be lost when the server closes first."""
+            with contextlib.suppress(OSError):
+                request.settimeout(2)
+                while request.recv(4096):
+                    pass
+            self.close_request(request)
+
+    server = Server(("127.0.0.1", 0), Handler)
     thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
     thread.start()
     try:

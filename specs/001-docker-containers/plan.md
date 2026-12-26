@@ -73,7 +73,7 @@ src/docker_plugin/
     ├── render/     pictures.py (Pillow, themes)
     └── streamdock/ runtime.py, actions.py
 com.unotakashi.docker.sdPlugin/    manifest.json, propertyInspector/, static/img/
-design/, scripts/, tests/, docs/, .github/, .devcontainer/, .claude/skills/
+design/, scripts/, packaging/, tests/, docs/, .github/, .devcontainer/, .claude/skills/
 ```
 
 **Structure Decision**: the layout the author's other Stream Dock plugins use.

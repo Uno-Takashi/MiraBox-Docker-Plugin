@@ -1,7 +1,8 @@
 """Carries out one allowed change at a time per container, away from the connection and the monitor.
 
 Before anything is sent the containers are read again: the change is made only if the container still is in the state
-the picture showed. A container stays busy until a reading taken after the change is there.
+the picture showed. A container stays busy until a reading taken after the change is there, and a hold that was already
+going on when a change began sends nothing, even if that change is over by then.
 """
 
 from __future__ import annotations
@@ -31,18 +32,25 @@ class Commands:
         self._start = start
         self._lock = threading.Lock()
         self._busy: dict[str, str] = {}  # container id -> operation
+        self._begun: dict[str, int] = {}  # container id -> changes begun so far
 
     def busy(self, container_id: str) -> str | None:
         """The operation under way for the container."""
         with self._lock:
             return self._busy.get(container_id)
 
-    def run(self, write: Write, shown: Container, done: Done) -> bool:
-        """Start the change unless one is under way; `done(ok)` is called once the state after it was read."""
+    def begun(self, container_id: str) -> int:
+        """How many changes of the container were begun so far; a hold remembers it for `run`."""
         with self._lock:
-            if write.container_id in self._busy:
+            return self._begun.get(container_id, 0)
+
+    def run(self, write: Write, shown: Container, begun: int, done: Done) -> bool:
+        """Start the change unless one is under way or was begun since; `done(ok)` follows the reading after it."""
+        with self._lock:
+            if write.container_id in self._busy or begun != self._begun.get(write.container_id, 0):
                 return False
             self._busy[write.container_id] = write.operation
+            self._begun[write.container_id] = begun + 1
         try:
             self._start(lambda: self._work(write, shown, done))
         except Exception:

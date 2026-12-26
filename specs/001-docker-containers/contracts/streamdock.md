@@ -11,7 +11,7 @@ registers with the event and UUID it was started with. The protocol itself is de
 | willAppear | context, action, payload.controller, payload.settings | create the control, clear the title, draw, start reading |
 | willDisappear, deleteAction | context | drop the control, cancel a hold; reading stops when none is left |
 | didReceiveSettings | payload.settings | validate, cancel a hold, redraw, read |
-| keyDown (control) | - | start the hold |
+| keyDown (control) | - | start the hold. That it arrives when the key goes down, not on release, is to be checked on the device (T030) |
 | keyUp (control) | - | end the hold |
 | keyUp (overview, container), dialUp, touchTap (upstream) | - | read again now; nothing on the control action |
 | dialRotate (container on a knob) | payload.ticks | choose another container, save, redraw |
@@ -33,8 +33,8 @@ registers with the event and UUID it was started with. The protocol itself is de
 | Direction | Message |
 |---|---|
 | inspector -> plugin | `{"request": "listContainers"}` |
-| plugin -> inspector | `{"containers": [{"id": "<name>", "name": "<name> (running)"}]}` |
-| plugin -> inspector, when the read failed | `{"error": "<reason>"}` |
+| plugin -> inspector | `{"containers": [{"id": "<name>", "name": "<name> (running)"}]}`; a dev container shown by its folder: `"<folder> - <name> (running)"` |
+| plugin -> inspector, when the read failed | `{"error": "<reason>"}`; the page asks again after 5 s |
 | plugin -> inspector, after a turn | `{"settings": {...}}`, the saved settings: the page saves its whole copy |
 
 Rows: Container (`container`; not on the overview), Hold to (`operation`; control only), Look (`theme`).
