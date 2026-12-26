@@ -11,7 +11,7 @@ registers with the event and UUID it was started with. The protocol itself is de
 | willAppear | context, action, payload.controller, payload.settings | create the control, clear the title, draw, start reading |
 | willDisappear, deleteAction | context | drop the control, cancel a hold; reading stops when none is left |
 | didReceiveSettings | payload.settings | validate, cancel a hold, redraw, read |
-| keyDown (control) | - | start the hold. It arrives when the key goes down, not on release (checked on the device, 2026-12-27) |
+| keyDown (control) | - | start the hold. It arrives when the key goes down, not on release (measured on the device, see `research.md`) |
 | keyUp (control) | - | end the hold |
 | keyUp (overview, container), dialUp, touchTap (upstream) | - | read again now; nothing on the control action |
 | dialRotate (container on a knob) | payload.ticks | choose another container, save, redraw |

@@ -16,7 +16,7 @@ from ...domain import controls
 from ...domain.containers import Container
 from ...domain.gate import Write, write_for
 from ..render.pictures import picture as render_picture
-from .runtime import Action, Plugin
+from .runtime import Action, Plugin, log
 
 HOLD_STEPS = 5
 HOLD_STEP = 0.2  # seconds: a hold of one second, drawn in five steps
@@ -204,6 +204,7 @@ class ControlAction(DockerAction):
     # --- the hold ---
     def on_key_down(self, payload: dict) -> None:
         hold = self._offered()
+        log.info("control key: down, %s", hold.write.operation if hold.write else "nothing to do")
         with self._hold_lock:
             self._press += 1
             press = self._press
@@ -246,6 +247,7 @@ class ControlAction(DockerAction):
         self.redraw()
 
     def on_key_up(self, payload: dict) -> None:
+        log.info("control key: up")
         with self._hold_lock:
             if self._hold is None:
                 return  # the hold was long enough, or it was cancelled
