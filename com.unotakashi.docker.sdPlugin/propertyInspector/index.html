@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Docker plugin settings</title>
+  <link rel="stylesheet" href="pi.css" />
+</head>
+
+<body>
+  <!-- Every element with data-setting is bound to that setting of the action and saved on change. The plugin fills the
+       select with data-source="containers", checks every value and falls back to the default. Elements with data-actions
+       show only for those actions. -->
+  <div class="row" data-actions="container control">
+    <label for="container">Container</label>
+    <select id="container" data-setting="container" data-default="" data-source="containers">
+      <option value="">First running container</option>
+    </select>
+  </div>
+  <div class="row" data-actions="control">
+    <label for="operation">Hold to</label>
+    <select id="operation" data-setting="operation" data-default="toggle">
+      <option value="toggle">Start or stop, whichever applies</option>
+      <option value="restart">Restart</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="theme">Look</label>
+    <select id="theme" data-setting="theme" data-default="mono">
+      <option value="mono">White (like Stream Dock's own controls)</option>
+      <option value="status">Colour for problems only</option>
+      <option value="green">Green, with colours for problems</option>
+    </select>
+  </div>
+  <p class="note" id="message"></p>
+  <p class="note" data-actions="container" data-controller="Knob">Turn the knob to choose a container.</p>
+  <p class="note" data-actions="container">CPU is counted as Docker counts it: 100 % is one processor core.</p>
+  <p class="note" data-actions="overview container">Press to read again.</p>
+  <p class="note" data-actions="control">Hold the key for about a second. Stopping or restarting interrupts whatever runs in
+    the container. A short press changes nothing.</p>
+  <script src="pi.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,79 @@
+{
+  "Name": "Docker (unofficial)",
+  "Version": "0.1.0",
+  "Author": "Uno-Takashi",
+  "Description": "Unofficial: Docker containers on keys and N4 Pro knobs. Counts, one container's state and use, and a key that starts, stops or restarts a container when held. Not affiliated with Docker, Inc. or MiraBox.",
+  "URL": "https://github.com/Uno-Takashi/MiraBox-Docker-Plugin",
+  "Icon": "static/img/plugin.png",
+  "Category": "Docker (unofficial)",
+  "CategoryIcon": "static/img/category.png",
+  "CodePath": "docker-plugin.exe",
+  "CodePathWin": "docker-plugin.exe",
+  "CodePathMac": "docker-plugin",
+  "SDKVersion": 3,
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "11"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.unotakashi.docker.overview",
+      "Name": "Containers overview",
+      "Tooltip": "How many containers run, are stopped and are unhealthy. Press to read again.",
+      "Icon": "static/img/icon-overview.png",
+      "States": [
+        {
+          "Image": "static/img/key-overview.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.docker.container",
+      "Name": "One container",
+      "Tooltip": "One container's state, processor and memory use. Turn the knob to choose it, press to read again.",
+      "Icon": "static/img/icon-container.png",
+      "States": [
+        {
+          "Image": "static/img/key-container.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.unotakashi.docker.control",
+      "Name": "Start, stop or restart",
+      "Tooltip": "Hold the key for a second to start, stop or restart the container set for it. A short press changes nothing.",
+      "Icon": "static/img/icon-control.png",
+      "States": [
+        {
+          "Image": "static/img/key-control.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
