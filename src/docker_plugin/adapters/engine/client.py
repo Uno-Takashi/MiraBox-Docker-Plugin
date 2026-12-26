@@ -79,7 +79,7 @@ class DockerEngine:
     def _request(
         self, method: str, path: str, timeout: float, good: tuple[int, ...]
     ) -> tuple[bytes, http.client.HTTPMessage]:
-        connection = _Connection(self._connect, timeout)
+        connection, response = _Connection(self._connect, timeout), None
         try:
             connection.request(method, path, headers={"Connection": "close"})
             response = connection.getresponse()
@@ -90,6 +90,8 @@ class DockerEngine:
         except (OSError, http.client.HTTPException) as e:
             raise EngineError(f"connection failed ({type(e).__name__})") from None
         finally:
+            if response is not None:
+                response.close()  # an answer that was not read to its end keeps the connection open
             connection.close()
         if len(body) > MOST_BYTES:
             raise EngineError("answer too long")

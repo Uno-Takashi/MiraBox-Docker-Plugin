@@ -53,7 +53,9 @@ class PipeServer:
 
 
 def http(body: bytes, status=b"200 OK"):
-    return b"HTTP/1.1 %s\r\nApi-Version: 1.50\r\nContent-Length: %d\r\n\r\n%s" % (status, len(body), body)
+    # "Connection: close", as the real engine answers: http.client then closes its side before the body was read
+    head = b"HTTP/1.1 %s\r\nApi-Version: 1.50\r\nConnection: close\r\nContent-Length: %d\r\n\r\n"
+    return head % (status, len(body)) + body
 
 
 def test_a_list_and_a_write_over_the_pipe():

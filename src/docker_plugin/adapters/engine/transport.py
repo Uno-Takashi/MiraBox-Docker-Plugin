@@ -58,12 +58,19 @@ if sys.platform == "win32":  # pragma: no cover - covered on Windows by tests/ad
             buffer[: len(data)] = data
             return len(data)
 
+        def close(self) -> None:
+            if not self.closed:
+                super().close()
+                self._pipe.reader_closed()
+
     class PipeSocket:
         """The part of a socket that http.client uses, on a named pipe, with a time limit for every step."""
 
         def __init__(self, handle: int, timeout: float):
             self._handle = handle
             self._timeout = timeout
+            self._readers = 0
+            self._closed = False
 
         def _finish(self, overlapped, error: int) -> int:
             """Wait for a started read or write; the bytes moved."""
@@ -92,11 +99,21 @@ if sys.platform == "win32":  # pragma: no cover - covered on Windows by tests/ad
             return bytes(overlapped.getbuffer()[:moved])
 
         def makefile(self, mode: str = "rb", buffering: int = -1) -> io.BufferedReader:
+            self._readers += 1
             return io.BufferedReader(_PipeReader(self), 65536)
 
+        def reader_closed(self) -> None:
+            self._readers -= 1
+            self._close_if_unused()
+
         def close(self) -> None:
-            handle, self._handle = self._handle, 0
-            if handle:
+            """As a socket does: the pipe stays open while a file made from it is (http.client relies on that)."""
+            self._closed = True
+            self._close_if_unused()
+
+        def _close_if_unused(self) -> None:
+            if self._closed and self._readers <= 0 and self._handle:
+                handle, self._handle = self._handle, 0
                 _winapi.CloseHandle(handle)
 
     def connect_pipe(address: str = PIPE) -> Connect:
