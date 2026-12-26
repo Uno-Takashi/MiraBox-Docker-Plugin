@@ -61,13 +61,15 @@ its side of the connection before the body was read, which a pipe object must su
 ## Verified and unverified
 
 - Verified on the real engine: the reads above.
-- Verified on the device with the user, 2026-12-27 (quickstart scenario 5, steps 1 to 4): the user reported no problem with the
-  overview, one container and the settings page, nor with the pictures of the later additions in `design.md`; on a control key
-  without a container a short press did nothing and a hold flashed the alert, so Stream Dock reports the key going down and up
-  separately.
+- Reported by the user on the device, 2026-12-27: no problem with the displays, the settings page and the pictures of the later
+  additions in `design.md`.
+- Verified on the device by the plugin's log and the engine's events, 2026-12-27, on a throwaway container (`sleep`, which ignores
+  the stop signal): Stream Dock reports a key going down and up separately (1.38 s, 1.25 s and 1.30 s apart for holds, 0.09 s for a
+  short press). The holds sent one stop, one start and one restart; the short press sent nothing. The new state was read within
+  0.2 s after the engine had finished. The stop took 9 s, the start 3 s, the restart 7 s. No other container changed.
 - Not verified: the cost inside Docker's virtual machine; a live life-cycle event; health (no container on the machine had a
   health check); an engine that is stopped, starting or paused by Resource Saver, and whether polling keeps it from
-  pausing (the documentation does not say); every write; macOS.
+  pausing (the documentation does not say); an hour with controls visible; macOS.
 
 ## Risks and safety rules
 

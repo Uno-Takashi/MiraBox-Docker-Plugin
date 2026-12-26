@@ -12,7 +12,7 @@ Access to a Docker engine is powerful, so the plugin limits itself: it can read 
 and start, stop or restart one container by its full id. `src/docker_plugin/domain/gate.py` is the only way to build such a
 change, `specs/001-docker-containers/contracts/engine.md` lists every request, and `tests/test_requests.py` compares them.
 Environment variables are never requested; commands, mounts and labels that come with the list are dropped, except the folder
-label of a dev container. Logs hold counts and error kinds, never names. Stream Dock's settings hold the name of a chosen
+label of a dev container. Logs hold counts, error kinds and the times of key presses, never names. Stream Dock's settings hold the name of a chosen
 container.
 
 Release builds are made by GitHub Actions from tagged commits; each release lists the SHA-256 of its files and

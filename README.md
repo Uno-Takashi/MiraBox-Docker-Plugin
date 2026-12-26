@@ -92,7 +92,7 @@ sent and the key flashes an alert. A paused container is left alone.
   commands, labels and mounts that come with the list (it uses one label, the folder of a dev container).
 - **No network.** It talks to Stream Dock and to Docker's local pipe or socket. It reads no Docker configuration or credentials. No
   telemetry.
-- **Names stay local.** The log holds counts, never names. The name of a chosen container is kept in Stream Dock's settings.
+- **Names stay local.** The log holds counts and when a control key went down and up, never names. The name of a chosen container is kept in Stream Dock's settings.
 
 ## Troubleshooting
 
@@ -104,6 +104,7 @@ The log is `logs/plugin.log` next to the executable, in the plugin folder.
 | OFF although Docker runs | Check that `docker ps` works in PowerShell (Windows) or a terminal (macOS), not only inside WSL. |
 | READ ERR | Docker Desktop may still be starting. If it stays, look at the end of the log. |
 | The held key flashes an alert | Usually nothing was changed: no container is chosen, it is gone or paused, its state had just changed, Docker is off or could not be read, or another start or stop of it was under way during the hold. If Docker refused or did not answer in time, look at the state the key shows next. |
+| Holding the key does nothing | Hold it until the bar is full, a full second. The log says `control key: down` and `up`: when both have the same time, Stream Dock did not report the hold; please open an issue. |
 | macOS: the plugin does not start | Clear the quarantine flag (Install, step 3). |
 
 To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -112,10 +113,9 @@ To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.m
 
 - **Reading on Windows 11** with Docker Desktop 4.95.0 (engine 29.8.2, API 1.56), 26 containers: the list, states, and one
   container's use (2026-12-27, [research.md](specs/001-docker-containers/research.md)).
-- **On the device**: Stream Dock on Windows 11 with an N4 Pro: the overview and one container on knobs against `docker ps -a` and
-  `docker stats`, the settings page, and a control key without a container, where a short press does nothing and a held one alerts
-  (2026-12-27).
-- **With fakes only**: starting, stopping and restarting; health checks (no container on the test machine had one); an engine that
+- **On the device**: Stream Dock on Windows 11 with an N4 Pro (2026-12-27): the user reported no problem with the displays and the
+  settings page. On a throwaway container a held key stopped, started and restarted it, once each, and a short press sent nothing.
+- **With fakes only**: health checks (no container on the test machine had one); an engine that
   is off or does not answer.
 - **macOS**: built and smoke-tested by CI on simulated containers, not run on a Mac. Steps to try it:
   [docs/testing-macos.md](docs/testing-macos.md).

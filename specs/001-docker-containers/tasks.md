@@ -59,12 +59,14 @@
 - [x] T029 `speckit-analyze` and `speckit-converge`; bring the documents in line with the code
 - [x] T030 Build on Windows, install into Stream Dock, check quickstart scenario 5, steps 1 to 4, with the user (SC-001, SC-003, SC-005); record the results in `research.md`
 - [x] T031 Review recursively until no problem remains, scan, create the public GitHub repository, push, pull request, CI green, merge
-- [ ] T032 Final report to the user
-- [ ] T033 With the user, when it suits: quickstart scenario 5, steps 5 and 6 (writes on a throwaway container; Docker off), and an hour with controls visible (SC-002, SC-004)
+- [x] T032 Final report to the user
+- [x] T033 With the user: quickstart scenario 5, step 5 (writes on a throwaway container, SC-002)
+- [x] T034 Log when a control key goes down and up, without names (`adapters/streamdock/actions.py`)
+- [ ] T035 With the user, when it suits: quickstart scenario 5, step 6 (Docker off), and an hour with controls visible (SC-004)
 
 ## Dependencies
 
-- Phase 1, then 2, then 3, 4, 5, then 6. T030 and T033 need the user. A release is not part of these tasks.
+- Phase 1, then 2, then 3, 4, 5, then 6. T030, T033 and T035 need the user. A release is not part of these tasks.
 
 ## Requirement coverage
 
@@ -83,5 +85,5 @@
 | SC-002 | T025, T033 |
 | SC-006 | T025 |
 | SC-003 | T030 |
-| SC-004 | T033 |
+| SC-004 | T035 |
 | SC-005 | the user's picks in `design.md`; T030 |
