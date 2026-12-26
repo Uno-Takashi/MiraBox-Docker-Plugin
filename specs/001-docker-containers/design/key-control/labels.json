@@ -1,0 +1,86 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/key/control/key-control-s01-stop-t1-mono.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/key/control/key-control-s01-stop-t2-status.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/key/control/key-control-s01-stop-t3-green.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/key/control/key-control-s02-start-t1-mono.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/key/control/key-control-s02-start-t2-status.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/key/control/key-control-s02-start-t3-green.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/key/control/key-control-s03-restart-t1-mono.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/key/control/key-control-s03-restart-t2-status.svg"
+  },
+  {
+    "label": "I",
+    "file": "../../../../design/key/control/key-control-s03-restart-t3-green.svg"
+  },
+  {
+    "label": "J",
+    "file": "../../../../design/key/control/key-control-s04-holding-t1-mono.svg"
+  },
+  {
+    "label": "K",
+    "file": "../../../../design/key/control/key-control-s04-holding-t2-status.svg"
+  },
+  {
+    "label": "L",
+    "file": "../../../../design/key/control/key-control-s04-holding-t3-green.svg"
+  },
+  {
+    "label": "M",
+    "file": "../../../../design/key/control/key-control-s05-busy-t1-mono.svg"
+  },
+  {
+    "label": "N",
+    "file": "../../../../design/key/control/key-control-s05-busy-t2-status.svg"
+  },
+  {
+    "label": "O",
+    "file": "../../../../design/key/control/key-control-s05-busy-t3-green.svg"
+  },
+  {
+    "label": "P",
+    "file": "../../../../design/key/control/key-control-s06-setup-t1-mono.svg"
+  },
+  {
+    "label": "Q",
+    "file": "../../../../design/key/control/key-control-s06-setup-t2-status.svg"
+  },
+  {
+    "label": "R",
+    "file": "../../../../design/key/control/key-control-s06-setup-t3-green.svg"
+  },
+  {
+    "label": "S",
+    "file": "../../../../design/key/control/key-control-s07-off-t1-mono.svg"
+  },
+  {
+    "label": "T",
+    "file": "../../../../design/key/control/key-control-s07-off-t2-status.svg"
+  },
+  {
+    "label": "U",
+    "file": "../../../../design/key/control/key-control-s07-off-t3-green.svg"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/icons/container/filled-1-plugin.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/icons/container/filled-2-overview.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/icons/container/filled-3-container.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/icons/container/filled-4-control.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/icons/container/isometric-1-plugin.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/icons/container/isometric-2-overview.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/icons/container/isometric-3-container.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/icons/container/isometric-4-control.svg"
+  },
+  {
+    "label": "I",
+    "file": "../../../../design/icons/container/outline-1-plugin.svg"
+  },
+  {
+    "label": "J",
+    "file": "../../../../design/icons/container/outline-2-overview.svg"
+  },
+  {
+    "label": "K",
+    "file": "../../../../design/icons/container/outline-3-container.svg"
+  },
+  {
+    "label": "L",
+    "file": "../../../../design/icons/container/outline-4-control.svg"
+  },
+  {
+    "label": "M",
+    "file": "../../../../design/icons/container/rounded-1-plugin.svg"
+  },
+  {
+    "label": "N",
+    "file": "../../../../design/icons/container/rounded-2-overview.svg"
+  },
+  {
+    "label": "O",
+    "file": "../../../../design/icons/container/rounded-3-container.svg"
+  },
+  {
+    "label": "P",
+    "file": "../../../../design/icons/container/rounded-4-control.svg"
+  }
+]

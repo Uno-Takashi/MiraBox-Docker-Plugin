@@ -1,0 +1,244 @@
+{
+  "steps": [
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c1",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c1"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c2",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c2"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c3",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c3"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c4",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c4"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.control",
+      "context": "c5",
+      "payload": {
+        "settings": {
+          "theme": "mono",
+          "container": "web"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c5"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c6",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c6"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c7",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c7"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c8",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c8"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c9",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c9"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.control",
+      "context": "c10",
+      "payload": {
+        "settings": {
+          "theme": "status",
+          "container": "web"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c10"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c11",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c11"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.overview",
+      "context": "c12",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c12"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c13",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c13"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.container",
+      "context": "c14",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c14"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.docker.control",
+      "context": "c15",
+      "payload": {
+        "settings": {
+          "theme": "green",
+          "container": "web"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "c15"
+    },
+    {
+      "send": "dialRotate",
+      "action": "com.unotakashi.docker.container",
+      "context": "c3",
+      "payload": {
+        "ticks": 1
+      }
+    },
+    {
+      "expect": "setSettings",
+      "context": "c3"
+    }
+  ]
+}

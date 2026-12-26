@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+<rect x="0" y="0" width="144" height="144" rx="0" fill="#000000"/>
+<text x="72" y="26" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">web</text><path d="M55 42 L95 66 L55 90 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/><text x="72" y="111" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">STOPPED</text><rect x="20" y="122" width="104" height="7" rx="3.5" fill="#3c3c3c"/>
+</svg>

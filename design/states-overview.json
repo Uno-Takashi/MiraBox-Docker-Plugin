@@ -1,0 +1,172 @@
+{
+  "description": "Invented sample states and themes for svg-tools.mjs mockup.",
+  "themes": {
+    "mono": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "off": "#8a8a8a",
+      "faded": "#6a6a6a",
+      "ok": "#ffffff",
+      "warn": "#ffffff",
+      "bad": "#ffffff",
+      "work": "#ffffff",
+      "badZero": "#8a8a8a",
+      "runTone": "#ffffff",
+      "value": "#ffffff",
+      "normal": "#ffffff"
+    },
+    "status": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "off": "#8a8a8a",
+      "faded": "#6a6a6a",
+      "ok": "#ffffff",
+      "warn": "#f5a623",
+      "bad": "#ef4444",
+      "work": "#f5a623",
+      "badZero": "#8a8a8a",
+      "runTone": "#ffffff",
+      "value": "#ffffff",
+      "normal": "#ffffff"
+    },
+    "green": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "off": "#8a8a8a",
+      "faded": "#6a6a6a",
+      "ok": "#34d399",
+      "warn": "#f5a623",
+      "bad": "#ef4444",
+      "work": "#f5a623",
+      "badZero": "#8a8a8a",
+      "runTone": "#34d399",
+      "value": "#ffffff",
+      "normal": "#ffffff"
+    }
+  },
+  "states": [
+    {
+      "name": "normal",
+      "tone": "ok",
+      "values": {
+        "run": 5,
+        "stop": 3,
+        "bad": 0,
+        "total": 8,
+        "caption": "ALL OK",
+        "runW": 92,
+        "sickW": 0
+      },
+      "flags": {
+        "message": false,
+        "sick": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      }
+    },
+    {
+      "name": "unhealthy",
+      "tone": "bad",
+      "values": {
+        "run": 5,
+        "stop": 3,
+        "bad": 1,
+        "total": 8,
+        "caption": "1 UNHEALTHY",
+        "runW": 92,
+        "sickW": 18
+      },
+      "flags": {
+        "sick": true,
+        "message": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      }
+    },
+    {
+      "name": "idle",
+      "tone": "off",
+      "values": {
+        "run": 0,
+        "stop": 8,
+        "bad": 0,
+        "total": 8,
+        "caption": "ALL STOPPED",
+        "runW": 0,
+        "sickW": 0
+      },
+      "flags": {
+        "message": false,
+        "sick": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "empty",
+      "tone": "off",
+      "values": {
+        "big": "0",
+        "caption": "NO CONTAINERS"
+      },
+      "flags": {
+        "message": true,
+        "sick": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "off",
+      "tone": "off",
+      "values": {
+        "big": "OFF",
+        "caption": "DOCKER"
+      },
+      "flags": {
+        "message": true,
+        "sick": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "error",
+      "tone": "warn",
+      "values": {
+        "run": 5,
+        "stop": 3,
+        "bad": 0,
+        "total": 8,
+        "caption": "READ ERR",
+        "runW": 92,
+        "sickW": 0
+      },
+      "flags": {
+        "message": false,
+        "sick": false,
+        "gStop": false,
+        "gStart": false,
+        "gRestart": false,
+        "hold": false
+      },
+      "valueTone": "faded"
+    }
+  ]
+}
