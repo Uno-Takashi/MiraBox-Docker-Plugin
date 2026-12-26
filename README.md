@@ -4,10 +4,10 @@
 
 | Name                                              |    Stmts |     Miss |   Branch |   BrPart |   Cover |   Missing |
 |-------------------------------------------------- | -------: | -------: | -------: | -------: | ------: | --------: |
-| src/docker\_plugin/adapters/streamdock/actions.py |      215 |        1 |       42 |        0 |     99% |        55 |
+| src/docker\_plugin/adapters/streamdock/actions.py |      217 |        1 |       42 |        0 |     99% |        55 |
 | src/docker\_plugin/adapters/streamdock/runtime.py |      152 |        4 |       30 |        2 |     97% |41, 54-\>58, 66-67, 184 |
 | src/docker\_plugin/application/monitor.py         |      125 |        0 |       22 |        1 |     99% | 64-\>exit |
-| **TOTAL**                                         | **1165** |    **5** |  **230** |    **3** | **99%** |           |
+| **TOTAL**                                         | **1167** |    **5** |  **230** |    **3** | **99%** |           |
 
 22 files skipped due to complete coverage.
 
