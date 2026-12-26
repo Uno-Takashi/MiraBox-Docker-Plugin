@@ -82,8 +82,9 @@ domain  <-  application  <-  adapters  <-  composition root (src/docker_plugin/m
 - The list answers with all labels and mounts (164 kB for 26 containers): keep only the contract's fields.
 - One stats answer has no processor use: it takes two samples, so the monitor reads a new container again after 0.5 s.
 - On Linux, WSL included, the plugin has no engine on purpose: a development run must not find the user's Docker.
-- A hold sends only what the last picture that showed the state offered (`ControlAction._seen`; the hint hides the state), and nothing if any change of the container began
-  since the press (`Commands.begun`). Keep both: checking `busy` at the end of the hold alone let a second write through.
+- A hold sends only what the last picture that showed the state offered (`ControlAction._seen`; the hint hides the state),
+  and nothing if any change of the container began since the press (`Commands.begun`). Keep both: checking `busy` at the end of
+  the hold alone let a second write through.
 - On some Windows machines a loopback TCP connection loses the end of an answer when the sender closes first: fake servers in
   tests wait for the client to close (`fake_engine.py`).
 - Quit Stream Dock before replacing the executable; it reads the manifest only at start-up.

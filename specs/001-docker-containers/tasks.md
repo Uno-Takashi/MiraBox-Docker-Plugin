@@ -56,7 +56,7 @@
 - [x] T026 [P] `main.spec`, `scripts/exe_smoke.py`, `scripts/package.py`, `scripts/licenses.py`, `.github/workflows/`, with tests
 - [x] T027 [P] `scripts/screenshots.py`, `README.md`, `docs/development.md`, `docs/testing-macos.md`, `AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`
 - [x] T028 [P] `.claude/skills/maintenance/SKILL.md` and `.claude/skills/release/SKILL.md`
-- [ ] T029 `speckit-analyze` and `speckit-converge`; bring the documents in line with the code
+- [x] T029 `speckit-analyze` and `speckit-converge`; bring the documents in line with the code
 - [ ] T030 Build on Windows, install into Stream Dock, check quickstart scenario 5, steps 1 to 4, with the user (SC-001, SC-003, SC-005); record the results in `research.md`
 - [ ] T031 Review recursively until no problem remains, scan, create the public GitHub repository, push, pull request, CI green, merge
 - [ ] T032 Final report to the user
