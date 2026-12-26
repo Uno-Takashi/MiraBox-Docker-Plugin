@@ -476,3 +476,11 @@ def test_the_real_timer_runs_once():
     rang = threading.Event()
     actions._later(0.01, rang.set)
     assert rang.wait(2)
+
+
+def test_presses_are_logged_without_names(key, caplog):
+    """Whether and when Stream Dock reports a key going down and up is what a report about a hold needs."""
+    with caplog.at_level("INFO", logger="docker-plugin"):
+        key.event("keyDown", "c", "control")
+        key.event("keyUp", "c", "control")
+    assert [r.getMessage() for r in caplog.records] == ["control key: down, stop", "control key: up"]
