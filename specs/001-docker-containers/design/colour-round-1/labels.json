@@ -1,0 +1,66 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/colour/filled-1-plugin-flat.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/colour/filled-2-overview-flat.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/colour/filled-3-container-flat.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/colour/filled-4-control-flat.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/colour/isometric-1-plugin-flat.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/colour/isometric-2-overview-flat.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/colour/isometric-3-container-flat.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/colour/isometric-4-control-flat.svg"
+  },
+  {
+    "label": "I",
+    "file": "../../../../design/colour/outline-1-plugin-flat.svg"
+  },
+  {
+    "label": "J",
+    "file": "../../../../design/colour/outline-2-overview-flat.svg"
+  },
+  {
+    "label": "K",
+    "file": "../../../../design/colour/outline-3-container-flat.svg"
+  },
+  {
+    "label": "L",
+    "file": "../../../../design/colour/outline-4-control-flat.svg"
+  },
+  {
+    "label": "M",
+    "file": "../../../../design/colour/rounded-1-plugin-flat.svg"
+  },
+  {
+    "label": "N",
+    "file": "../../../../design/colour/rounded-2-overview-flat.svg"
+  },
+  {
+    "label": "O",
+    "file": "../../../../design/colour/rounded-3-container-flat.svg"
+  },
+  {
+    "label": "P",
+    "file": "../../../../design/colour/rounded-4-control-flat.svg"
+  }
+]

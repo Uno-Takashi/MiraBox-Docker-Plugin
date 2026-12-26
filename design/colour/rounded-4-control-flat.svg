@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+
+<rect width="144" height="144" fill="#111418"/>
+<g color="#38bdf8" transform="translate(0 0) scale(1)">
+
+<g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><rect x="28.5" y="18.5" width="87" height="53" rx="10"/><path d="M48 30.74 V59.26 M72 30.74 V59.26 M96 30.74 V59.26 "/></g><path class="accent" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linejoin="round" d="M29 95 L60 112 L29 129 Z M84 96 H115 V128 H84 Z" color="#38bdf8"/>
+
+</g>
+</svg>

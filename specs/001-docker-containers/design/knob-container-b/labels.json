@@ -1,0 +1,110 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s01-running-t1-mono.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s01-running-t2-status.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s01-running-t3-green.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s02-healthy-t1-mono.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s02-healthy-t2-status.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s02-healthy-t3-green.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s03-starting-t1-mono.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s03-starting-t2-status.svg"
+  },
+  {
+    "label": "I",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s03-starting-t3-green.svg"
+  },
+  {
+    "label": "J",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s04-unhealthy-t1-mono.svg"
+  },
+  {
+    "label": "K",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s04-unhealthy-t2-status.svg"
+  },
+  {
+    "label": "L",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s04-unhealthy-t3-green.svg"
+  },
+  {
+    "label": "M",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s05-paused-t1-mono.svg"
+  },
+  {
+    "label": "N",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s05-paused-t2-status.svg"
+  },
+  {
+    "label": "O",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s05-paused-t3-green.svg"
+  },
+  {
+    "label": "P",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s06-stopped-t1-mono.svg"
+  },
+  {
+    "label": "Q",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s06-stopped-t2-status.svg"
+  },
+  {
+    "label": "R",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s06-stopped-t3-green.svg"
+  },
+  {
+    "label": "S",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s07-exited-t1-mono.svg"
+  },
+  {
+    "label": "T",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s07-exited-t2-status.svg"
+  },
+  {
+    "label": "U",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s07-exited-t3-green.svg"
+  },
+  {
+    "label": "V",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s08-missing-t1-mono.svg"
+  },
+  {
+    "label": "W",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s08-missing-t2-status.svg"
+  },
+  {
+    "label": "X",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s08-missing-t3-green.svg"
+  },
+  {
+    "label": "Y",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s09-off-t1-mono.svg"
+  },
+  {
+    "label": "Z",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s09-off-t2-status.svg"
+  },
+  {
+    "label": "AA",
+    "file": "../../../../design/knob/container-b/control-bar-container-b-s09-off-t3-green.svg"
+  }
+]
