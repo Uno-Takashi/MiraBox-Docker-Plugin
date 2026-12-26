@@ -10,17 +10,17 @@ body:
     validations:
       required: true
   - type: input
-    id: controller
+    id: docker
     attributes:
-      label: Controller and how it is connected
-      placeholder: Xbox Elite Wireless Controller Series 2, Bluetooth
+      label: Docker version (docker version) and how it is installed
+      placeholder: Docker Desktop 4.95.0, engine 29.8.2, Linux containers
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
       label: What happened
-      description: What you did, what you expected, what you saw (on a key or a knob, which theme).
+      description: What you did, what you expected, what you saw (which action, on a key or a knob, which theme. Leave out the names of your containers).
     validations:
       required: true
   - type: textarea
@@ -29,6 +29,6 @@ body:
       label: Log
       description: >-
         The end of the plugin's logs/plugin.log (Windows:
-        %APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.docker.sdPlugin\logs\plugin.log). It holds the
-        model, the percentage and the state, never the Bluetooth address.
+        %APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.docker.sdPlugin\logs\plugin.log). It holds
+        counts and error kinds, never the names of containers.
       render: text

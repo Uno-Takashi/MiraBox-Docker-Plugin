@@ -60,8 +60,8 @@ jobs:
           | `com.unotakashi.docker.sdPlugin.zip` | the MiraBox Stream Dock plugin, Windows and macOS (Apple silicon); unzip into Stream Dock's plugins folder with Stream Dock closed |
           | `SHA256SUMS.txt` | checksums |
 
-          The macOS build is made and smoke-tested by CI (on simulated controllers) but not yet tested on a Mac: see
-          docs/testing-macos.md. Not affiliated with or endorsed by Microsoft or MiraBox.
+          The macOS build is made and smoke-tested by CI (on simulated containers) but not yet tested on a Mac: see
+          docs/testing-macos.md. Not affiliated with or endorsed by Docker, Inc. or MiraBox.
           NOTES
       - name: Publish the release
         env:

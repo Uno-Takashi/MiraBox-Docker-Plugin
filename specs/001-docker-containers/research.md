@@ -54,6 +54,10 @@ Windows Python 3.11 over the named pipe, `GET` requests only; only counts, sizes
 | processor time of `com.docker.backend`, share of one core, three alternating 6 s windows each | idle 2.9-3.7 %, events stream 1.0-3.7 %, list every 2 s 1.3-3.9 %: no difference beyond the noise |
 | opening a pipe that does not exist | `FileNotFoundError` at once |
 
+The plugin's own client, run the same way on 2026-12-27: list and use of one container in 141 to 150 ms per reading, 0.22 s of
+processor time for 60 readings, no handle left open. The engine answers with `Connection: close`: `http.client` then closes
+its side of the connection before the body was read, which a pipe object must survive as a socket does.
+
 ## Verified and unverified
 
 - Verified on the real engine: the reads above.
@@ -66,3 +70,16 @@ Windows Python 3.11 over the named pipe, `GET` requests only; only counts, sizes
 - Writes: start, stop and restart of one container only (`contracts/engine.md`, the write gate).
 - The inspect endpoint is not used: its answer holds environment variables.
 - Dev containers and other work run on the same engine: no test writes to it.
+
+## Plan decisions
+
+| Decision | Rationale | Alternatives considered |
+|---|---|---|
+| Ask for the list every 2 s while a control is visible | one code path, no missed change after a lost stream; no cost difference was measurable | the events stream: faster, but needs a filter (the unfiltered one carries other tools' commands), reconnecting, and a list anyway |
+| The standard library's `http.client` over our own pipe object | no dependency; every request is visible in one file | the `docker` package (needs pywin32, reads Docker's configuration and `DOCKER_HOST`, can do everything) |
+| One-shot stats, processor use from our own two samples | 3.5 ms instead of 1.1 s | the engine's two-sample answer; the stats stream |
+| Containers are remembered by name | survives re-creation; ids do not | the id; a hash of the name |
+| Dev containers with an invented name show their folder's name | the invented name says nothing | always the container's name |
+| Read again right before a write, and compare name and state | the picture can be 2 s old | trust the picture |
+| No start or stop for a paused container | what the engine does then was not verified | let the engine decide |
+| `DOCKER_HOST` and contexts are ignored | local engine only (constitution II) | follow them: could reach a remote production engine |

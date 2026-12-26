@@ -57,7 +57,7 @@
     // The uv cache volume and the workspace are different file systems: no hard links.
     "UV_LINK_MODE": "copy",
     "PYTHONDONTWRITEBYTECODE": "1",
-    // The plugin runs on invented controllers here: the container cannot see Bluetooth devices.
+    // The plugin runs on invented containers here: a development run never looks for a real engine.
     "DOCKER_PLUGIN_SIMULATOR": "1"
   },
 

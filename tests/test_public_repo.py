@@ -235,10 +235,10 @@ def test_the_git_identity_is_the_configured_one(tmp_path):
 def test_the_readme_s_first_paragraph_says_it_is_unofficial():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     first = " ".join(readme.split("\n\n")[1].split())
-    assert "unofficial" in first and "not affiliated with or endorsed by Microsoft or MiraBox" in first
-    assert "**Whether the controller is charging.**" in readme
+    assert "unofficial" in first and "not affiliated with or endorsed by Docker, Inc. or MiraBox" in first
+    assert "**A short press changes nothing**" in readme
 
 
 def test_the_release_notes_name_both_companies():
     release = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
-    assert "Not affiliated with or endorsed by Microsoft or MiraBox" in release
+    assert "Not affiliated with or endorsed by Docker, Inc. or MiraBox" in release
